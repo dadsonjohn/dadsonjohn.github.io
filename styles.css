@@ -1,0 +1,137 @@
+/* keep wallpaper, add subtle global overlay and readable panels */
+body {
+  font-family: Arial, sans-serif;
+  background: url("images/photo_2019-10-01_04-51-59.jpg") no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  position: relative;
+  color: #fff;
+}
+
+/* darken the wallpaper a bit so text pops */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45); /* tweak .35–.6 for darker/lighter */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ensure content sits above the overlay */
+.hero,
+.container,
+footer,
+nav {
+  position: relative;
+  z-index: 1;
+}
+
+/* readable hero text */
+.hero h1,
+.hero p {
+  text-shadow: 0 3px 12px rgba(0,0,0,0.7);
+}
+
+/* optional: give page content a soft panel for best readability */
+.container {
+  background: rgba(255,255,255,0.92);
+  color: #111;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* alternative dark panel (use <div class="container mt-4 dark">) */
+.container.dark {
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+}
+
+/* Right-side dark rounded panel */
+.nav-panel {
+  margin-left: auto;
+  background: rgba(0,0,0,0.65);
+  padding: 8px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+}
+.nav-panel .navbar-nav {
+  display: flex;
+  gap: 10px;
+}
+.nav-panel .nav-link {
+  color: #fff !important;
+  padding: 6px 10px;
+}
+
+/* only revert panel on very small screens (optional) */
+@media (max-width: 420px) {
+  .nav-panel { background: transparent; padding: 0; border-radius: 0; }
+}
+
+/* rounded rectangle for brand */
+.navbar-brand {
+  background: rgba(0,0,0,0.65);
+  color: #fff !important;
+  padding: 6px 12px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  z-index: 2;
+}
+
+/* smaller padding on very small screens */
+@media (max-width: 420px) {
+  .navbar-brand { padding: 4px 8px; border-radius: 10px; }
+}
+/* active nav-link highlight */
+.nav-panel .nav-link.active {
+  background: rgba(255,255,255,0.12);
+  color: #fff !important;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+/* --- Responsive tweaks (mobile-first) --- */
+/* Make hero readable and stack content on small screens */
+.hero {
+  padding: 48px 18px;
+  background: linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.28));
+}
+.hero h1 { font-size: 1.6rem; margin: 0 0 8px; }
+.hero p { font-size: 1rem; margin: 0; }
+
+/* container becomes full-width on small screens with comfortable padding */
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* responsive images: already using .img-fluid from Bootstrap; ensure rounded corners scale */
+.img-fluid { max-width: 100%; height: auto; display: block; }
+
+/* Navigation adjustments: collapse nav links vertically on small widths */
+@media (max-width: 768px) {
+  .nav-panel { background: transparent; padding: 6px 0; }
+  .nav-panel .navbar-nav { flex-direction: column; gap: 6px; }
+  .nav-panel .nav-link { padding: 8px 10px; }
+  .navbar-toggler { border: 0; }
+}
+
+/* Smaller screens: reduce hero text, tighten spacing */
+@media (max-width: 420px) {
+  .hero { padding: 28px 12px; }
+  .hero h1 { font-size: 1.25rem; }
+  .hero p { font-size: 0.95rem; }
+  .container { padding: 12px; border-radius: 6px; }
+  .navbar-brand { font-size: 0.95rem; }
+}
+
+/* Optional: reduce desktop container width for better line length */
+@media (min-width: 900px) {
+  .container { max-width: 900px; }
+}
